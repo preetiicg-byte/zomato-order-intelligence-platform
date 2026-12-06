@@ -1,7 +1,12 @@
-
 import numpy as np
 import pandas as pd
 
+<<<<<<< HEAD
+import numpy as np
+import pandas as pd
+
+=======
+>>>>>>> 498e69b (Complete Part A data cleaning and audit report)
 VALID_CITIES = {"Bengaluru", "Mumbai", "Delhi", "Hyderabad", "Pune"}
 CITY_MAP = {
     "bangalore": "Bengaluru",
@@ -137,3 +142,21 @@ def impute_train_test(train_df: pd.DataFrame, test_df: pd.DataFrame) -> tuple[pd
     assert tr.isna().sum().sum() == 0, "Missing values remain in imputed train set"
     assert te.isna().sum().sum() == 0, "Missing values remain in imputed test set"
     return tr, te
+<<<<<<< HEAD
+=======
+
+def _parse_two_format_ts(series: pd.Series) -> pd.Series:
+    s = series.astype(str).str.strip()
+    iso_mask = s.str.match(r"^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}$")
+    dmy_mask = s.str.match(r"^\d{2}/\d{2}/\d{4}\s+\d{2}:\d{2}$")
+    if not (iso_mask | dmy_mask).all():
+        bad = s[~(iso_mask | dmy_mask)].head(5).tolist()
+        raise ValueError(f"Unrecognised order_ts format examples: {bad}")
+
+    parsed = pd.Series(pd.NaT, index=series.index, dtype="datetime64[ns]")
+    if iso_mask.any():
+        parsed.loc[iso_mask] = pd.to_datetime(s.loc[iso_mask], format="%Y-%m-%d %H:%M", errors="raise")
+    if dmy_mask.any():
+        parsed.loc[dmy_mask] = pd.to_datetime(s.loc[dmy_mask], format="%d/%m/%Y %H:%M", errors="raise")
+    return parsed
+>>>>>>> 498e69b (Complete Part A data cleaning and audit report)
